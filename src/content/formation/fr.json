@@ -177,7 +177,44 @@
     "intro": "5 places par session. Elle est confirmée dès qu'elle est complète ; sinon, 7 jours avant, vous êtes remboursé intégralement et on vous propose la date suivante.",
     "emptyTitle": "Les prochaines dates arrivent très bientôt.",
     "emptyText": "Chaque date est annoncée ici, avec son lieu dans la métropole lilloise. Vous pouvez aussi faire venir la formation dans vos locaux.",
-    "list": []
+    "list": [
+      {
+        "id": "2027-01-22-wojo-lille",
+        "start": "2027-01-22T13:30:00.000+01:00",
+        "end": "2027-01-22T17:30:00.000+01:00",
+        "venue": "Wojo Lille",
+        "city": "Lille",
+        "address": "Rue d'Amiens, 59000 Lille",
+        "postalCode": "59000",
+        "taken": 0,
+        "status": "ouverte",
+        "soloHref": "https://buy.stripe.com/3cI6oz0SNffo9My3Lad7q02",
+        "duoHref": "https://buy.stripe.com/5kQ00b9pj2sCbUG0yYd7q06"
+      },
+      {
+        "id": "2027-02-12-now-coworking-lille",
+        "start": "2027-02-12T13:30:00.000+01:00",
+        "end": "2027-02-12T17:30:00.000+01:00",
+        "venue": "NOW Coworking Lille",
+        "city": "Lille",
+        "taken": 0,
+        "status": "ouverte",
+        "soloHref": "https://buy.stripe.com/3cI28j8lf5EOcYK6Xmd7q05",
+        "duoHref": "https://buy.stripe.com/5kQ00b0SN4AK1g25Tid7q01"
+      },
+      {
+        "id": "2027-03-05-terrabundo",
+        "start": "2027-03-05T13:30:00.000+01:00",
+        "end": "2027-03-05T17:30:00.000+01:00",
+        "venue": "Terrabùndo",
+        "city": "Ennevelin",
+        "address": "Ennevelin",
+        "taken": 0,
+        "status": "ouverte",
+        "soloHref": "https://buy.stripe.com/00weV5cBvgjsf6S6Xmd7q04",
+        "duoHref": "https://buy.stripe.com/9B6cMXdFz4AK8Iu6Xmd7q03"
+      }
+    ]
   },
   "prices": {
     "items": [
