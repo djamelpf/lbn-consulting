@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import type { Locale } from '../lib/i18n';
+import type { Locale, PageKind } from '../lib/i18n';
 import { resolveHref } from '../lib/i18n';
 import Icon from './Icon.astro';
 import LangSwitch from './LangSwitch.astro';
@@ -8,7 +8,7 @@ import LangSwitch from './LangSwitch.astro';
 interface Props {
   locale: Locale;
   data: CollectionEntry<'site'>['data'];
-  kind: 'home' | 'legal';
+  kind: PageKind;
 }
 
 const { locale, data, kind } = Astro.props;

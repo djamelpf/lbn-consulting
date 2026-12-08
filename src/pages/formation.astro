@@ -1,0 +1,691 @@
+---
+/**
+ * /formation/ — « L'IA, les bases. Sans le jargon. » (French only).
+ * All copy lives in src/content/formation/fr.json. Sessions (dates, places, Stripe links)
+ * are written into that file by n8n, which then triggers a rebuild: the page stays 100 % static.
+ */
+import { getEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { homePath, resolveHref } from '../lib/i18n';
+
+const siteEntry = await getEntry('site', 'fr');
+const entry = await getEntry('formation', 'fr');
+if (!siteEntry || !entry) throw new Error('Missing content for /formation/');
+const site = siteEntry.data;
+const f = entry.data;
+const { booking } = f;
+
+/** Escape, then render **bold** and ==highlight==. */
+const rich = (s: string) =>
+  s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/==(.+?)==/g, '<mark class="hi">$1</mark>');
+
+const tz = 'Europe/Paris';
+const dayFmt = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: tz });
+const timeFmt = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: tz });
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const hhmm = (d: Date) => timeFmt.format(d).replace(':', 'h');
+
+const now = new Date();
+const sessions = f.sessions.list
+  .filter((s) => s.status !== 'annulee' && new Date(s.end) > now)
+  .sort((a, b) => a.start.localeCompare(b.start))
+  .map((s) => {
+    const start = new Date(s.start);
+    const end = new Date(s.end);
+    const taken = Math.min(s.taken, booking.seats);
+    const left = s.status === 'complete' ? 0 : booking.seats - taken;
+    return {
+      ...s,
+      startDate: start,
+      day: cap(dayFmt.format(start)),
+      time: `${hhmm(start)} – ${hhmm(end)}`,
+      taken: booking.seats - left,
+      left,
+      full: left === 0,
+      state: left === 0 ? booking.full : left === 1 ? booking.lastSeat : booking.seatsLeft.replace('{n}', String(left)),
+      soloOpen: left > 0 && s.soloHref !== '',
+      duoOpen: left > 1 && s.duoHref !== '',
+    };
+  });
+const next = sessions.find((s) => !s.full);
+const seatsAria = (taken: number) => booking.seatsAria.replace('{taken}', String(taken)).replace('{total}', String(booking.seats));
+const seatRange = Array.from({ length: booking.seats }, (_, i) => i);
+
+// Portrait (same file as the home hero).
+const portraits = import.meta.glob<{ default: ImageMetadata }>('/src/assets/portraits/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+const portrait = Object.keys(portraits).sort().map((k) => portraits[k]!.default)[0];
+
+// ---------------------------------------------------------------- Structured data
+const origin = Astro.site!;
+const pageUrl = new URL(Astro.url.pathname, origin).toString();
+const root = `${origin.origin}${resolveHref('/')}`;
+const orgId = `${root}#organization`;
+const personId = `${root}#person`;
+const priceSpec = (price: number) => ({
+  '@type': 'UnitPriceSpecification',
+  price,
+  priceCurrency: 'EUR',
+  valueAddedTaxIncluded: false,
+});
+const offer = (label: string, price: number, url: string, available: boolean, validFrom?: string) => ({
+  '@type': 'Offer',
+  name: label,
+  price,
+  priceCurrency: 'EUR',
+  priceSpecification: priceSpec(price),
+  availability: available ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut',
+  url,
+  ...(validFrom ? { validFrom } : {}),
+});
+
+const events = sessions.map((s) => ({
+  '@type': 'EducationEvent',
+  '@id': `${pageUrl}#session-${s.id}`,
+  name: `${f.meta.courseName} · ${s.city}`,
+  description: f.meta.courseDescription,
+  startDate: s.start,
+  endDate: s.end,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  inLanguage: 'fr-FR',
+  maximumAttendeeCapacity: booking.seats,
+  remainingAttendeeCapacity: s.left,
+  location: {
+    '@type': 'Place',
+    name: s.venue,
+    address: {
+      '@type': 'PostalAddress',
+      ...(s.address ? { streetAddress: s.address } : {}),
+      ...(s.postalCode ? { postalCode: s.postalCode } : {}),
+      addressLocality: s.city,
+      addressRegion: 'Hauts-de-France',
+      addressCountry: 'FR',
+    },
+  },
+  image: new URL(resolveHref('/og/fr.png'), origin).toString(),
+  organizer: { '@id': orgId },
+  performer: { '@id': personId },
+  offers: [
+    offer(booking.solo.short, booking.solo.price, s.soloHref || pageUrl, s.left > 0),
+    offer(booking.duo.short, booking.duo.price, s.duoHref || pageUrl, s.left > 1),
+  ],
+}));
+
+const jsonLd = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Djamel Labani', item: new URL(homePath('fr'), origin).toString() },
+      { '@type': 'ListItem', position: 2, name: f.breadcrumb.current, item: pageUrl },
+    ],
+  },
+  {
+    '@type': 'Course',
+    '@id': `${pageUrl}#course`,
+    name: f.meta.courseName,
+    description: f.meta.courseDescription,
+    url: pageUrl,
+    inLanguage: 'fr-FR',
+    educationalLevel: 'Débutant',
+    audience: { '@type': 'BusinessAudience', audienceType: 'Dirigeants de TPE' },
+    provider: { '@type': 'Organization', '@id': orgId, name: 'LBN Consulting', url: root },
+    offers: [
+      offer(booking.solo.short, booking.solo.price, pageUrl, true),
+      offer(booking.duo.short, booking.duo.price, pageUrl, true),
+    ],
+    hasCourseInstance: sessions.length
+      ? sessions.map((s) => ({
+          '@type': 'CourseInstance',
+          courseMode: 'Onsite',
+          courseWorkload: 'PT4H',
+          startDate: s.start,
+          endDate: s.end,
+          location: { '@type': 'Place', name: s.venue, address: { '@type': 'PostalAddress', addressLocality: s.city, addressCountry: 'FR' } },
+          instructor: { '@id': personId },
+        }))
+      : [{ '@type': 'CourseInstance', courseMode: 'Onsite', courseWorkload: 'PT4H', instructor: { '@id': personId } }],
+  },
+  ...events,
+  {
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    inLanguage: 'fr-FR',
+    mainEntity: f.faq.items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+
+const sectionIds = ['pour-qui', 'competences', 'exemples', 'programme', 'dates', 'intra', 'formateur'];
+const total = sectionIds.length;
+const pad = (n: number) => String(n).padStart(2, '0');
+const sectionLabel = (n: number) => `§ ${pad(n)}`;
+---
+
+<Base locale="fr" data={site} kind="formation" title={f.meta.title} description={f.meta.description} jsonLd={jsonLd}>
+  <!-- Hero -->
+  <section class="grid-bg border-b border-line" aria-labelledby="formation-title">
+    <div class="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8 lg:pb-24">
+      <nav aria-label="Fil d'Ariane" class="label">
+        <a href={homePath('fr')} class="hover:text-accent">{f.breadcrumb.home}</a>
+        <span class="text-line-strong" aria-hidden="true"> / </span>
+        <span aria-current="page">{f.breadcrumb.current}</span>
+      </nav>
+
+      <div class="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-7">
+          <h1 id="formation-title">
+            <span class="label block">{f.hero.eyebrow}</span>
+            <span class="display mt-5 block text-[clamp(2.75rem,7vw,6rem)]">
+              {f.hero.title}<br /><mark class="hi">{f.hero.highlight}</mark>
+            </span>
+          </h1>
+          <p class="display mt-7 max-w-[30ch] text-[clamp(1.375rem,2.4vw,1.875rem)] !font-medium !leading-[1.2] !tracking-[-0.02em]">
+            {f.hero.hook}
+          </p>
+          <p class="prose-site mt-5 text-lg text-muted">{f.hero.text}</p>
+
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a href={f.hero.ctaDates.href} class="btn btn-primary">
+              <Icon name="calendar" />
+              {f.hero.ctaDates.label}
+            </a>
+            <a href={resolveHref(f.hero.ctaPdf.href)} class="btn btn-ghost" download={f.hero.ctaPdf.fileName} type="application/pdf" data-umami-event="formation-pdf" data-umami-event-location="hero">
+              <Icon name="download" />
+              {f.hero.ctaPdf.label}
+            </a>
+          </div>
+
+          <dl class="mt-12 grid grid-cols-2 gap-x-8 gap-y-4 border-t border-line pt-6 sm:grid-cols-4">
+            {
+              f.hero.facts.map((fact) => (
+                <div>
+                  <dt class="label">{fact.label}</dt>
+                  <dd class="mt-1 whitespace-nowrap font-mono text-sm text-fg">{fact.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+
+        <!-- Next session card: the 5 seats are the signature of the offer -->
+        <aside class="card corners self-start !border-accent p-7 shadow-[var(--shadow)] sm:p-8 lg:col-span-5" aria-label={booking.nextLabel}>
+          <p class="label !text-accent">{booking.nextLabel}</p>
+          {
+            next ? (
+              <>
+                <p class="display mt-4 text-[2rem]">{next.day.replace(/ \d{4}$/, '')}</p>
+                <p class="mt-1 font-mono text-sm text-muted">
+                  {next.startDate.getFullYear()} · {next.time} · {next.city}
+                </p>
+                <div class="seats mt-7 grid grid-cols-5 gap-2" role="img" aria-label={seatsAria(next.taken)}>
+                  {seatRange.map((i) => <span class:list={['seat h-14', i < next.taken && 'is-taken']} />)}
+                </div>
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-semibold">{next.state}</span>
+                  <span class="label">{booking.updated}</span>
+                </div>
+              </>
+            ) : (
+              <>
+                <p class="display mt-4 text-[1.75rem] !leading-[1.1]">{booking.emptyTitle}</p>
+                <div class="seats mt-7 grid grid-cols-5 gap-2" aria-hidden="true">
+                  {seatRange.map(() => <span class="seat h-14" />)}
+                </div>
+                <p class="mt-4 text-sm text-muted">{booking.emptyText}</p>
+              </>
+            )
+          }
+          <p class="mt-4 text-sm text-muted">{booking.confirmNote}</p>
+          <div class="mt-6 grid grid-cols-2 gap-3">
+            {
+              next?.soloOpen ? (
+                <a href={next.soloHref} class="btn btn-primary !min-h-16 flex-col !gap-0 text-center !leading-tight" data-umami-event="formation-book" data-umami-event-offer="solo">
+                  {booking.solo.label}
+                  <span class="text-[0.8125rem] font-normal opacity-90">{booking.solo.short} · {booking.solo.price} {booking.priceSuffix}</span>
+                </a>
+              ) : (
+                <span class="btn btn-primary is-pending !min-h-16 flex-col !gap-0 text-center !leading-tight" aria-disabled="true">
+                  {booking.solo.label}
+                  <span class="text-[0.8125rem] font-normal opacity-90">{booking.solo.short} · {booking.solo.price} {booking.priceSuffix}</span>
+                </span>
+              )
+            }
+            {
+              next?.duoOpen ? (
+                <a href={next.duoHref} class="btn btn-ghost !min-h-16 flex-col !gap-0 text-center !leading-tight" data-umami-event="formation-book" data-umami-event-offer="duo">
+                  {booking.duo.label}
+                  <span class="text-[0.8125rem] font-normal text-muted">{booking.duo.short} · {booking.duo.price} {booking.priceSuffix}</span>
+                </a>
+              ) : (
+                <span class="btn btn-ghost is-pending !min-h-16 flex-col !gap-0 text-center !leading-tight" aria-disabled="true">
+                  {booking.duo.label}
+                  <span class="text-[0.8125rem] font-normal text-muted">{booking.duo.short} · {booking.duo.price} {booking.priceSuffix}</span>
+                </span>
+              )
+            }
+          </div>
+          <p class="label mt-4 text-center !text-[0.6875rem]">{next?.soloOpen ? booking.payNote : booking.pending}</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- § 01 Pour qui -->
+    <section id={sectionIds[0]} class="sec" aria-labelledby="s1">
+      <p class="label md:col-span-3">{sectionLabel(1)} <span class="text-line-strong">/ {pad(total)}</span></p>
+      <div class="md:col-span-9">
+        <h2 id="s1" class="display text-[2.25rem] md:text-[3rem]">{f.audience.title}</h2>
+        <div class="mt-7 grid gap-6 text-lg md:grid-cols-2 md:gap-8">
+          {f.audience.paragraphs.map((p) => <p set:html={rich(p)} />)}
+        </div>
+      </div>
+    </section>
+
+    <!-- § 02 Compétences / ce que vous emportez -->
+    <section id={sectionIds[1]} class="sec" aria-labelledby="s2">
+      <p class="label md:col-span-3">{sectionLabel(2)} <span class="text-line-strong">/ {pad(total)}</span></p>
+      <div class="grid gap-10 md:col-span-9 md:grid-cols-2 md:gap-8">
+        <div>
+          <h2 id="s2" class="display text-[2rem] md:text-[2.5rem]">{f.skills.title}</h2>
+          <ul class="dash mt-6" role="list">{f.skills.items.map((i) => <li set:html={rich(i)} />)}</ul>
+        </div>
+        <div class="card self-start p-7 sm:p-8">
+          <h3 class="display text-[1.75rem] md:text-[2rem]">{f.takeaways.title}</h3>
+          <ul class="dash mt-6" role="list">{f.takeaways.items.map((i) => <li set:html={rich(i)} />)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- § 03 Exemples -->
+    <section id={sectionIds[2]} class="sec" aria-labelledby="s3">
+      <p class="label md:col-span-3">{sectionLabel(3)} <span class="text-line-strong">/ {pad(total)}</span></p>
+      <div class="md:col-span-9">
+        <h2 id="s3" class="display text-[2.25rem] md:text-[3rem]">{f.examples.title}</h2>
+        <p class="prose-site mt-5 text-lg text-muted">{f.examples.intro}</p>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" role="list">
+          {
+            f.examples.items.map((e) => (
+              <li class="card corners px-6 pb-7 pt-7">
+                <p class="label !text-accent">{e.when}</p>
+                <p class="mt-3">{e.what}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- § 04 Programme -->
+    <section id={sectionIds[3]} class="sec" aria-labelledby="s4">
+      <p class="label md:col-span-3">{sectionLabel(4)} <span class="text-line-strong">/ {pad(total)}</span></p>
+      <div class="md:col-span-9">
+        <h2 id="s4" class="display text-[2.25rem] md:text-[3rem]">{f.program.title}</h2>
+        <p class="prose-site mt-5 text-lg text-muted">{f.program.intro}</p>
+        <ol class="mt-8 border-t border-line" role="list">
+          {
+            f.program.items.map((p) => (
+              <li class:list={['prog', p.main && 'is-main', p.pause && 'is-pause']}>
+                <span class="font-mono text-lg sm:text-xl">{p.time}</span>
+                <span class="label pt-1">{p.duration}</span>
+                <div class="min-w-0">
+                  <h3 class:list={[p.pause ? 'font-medium text-muted' : 'display text-xl !tracking-[-0.015em]']}>{p.title}</h3>
+                  {p.text && <p class="mt-1 text-muted">{p.text}</p>}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- § 05 Dates et tarifs -->
+    <section id={sectionIds[4]} class="sec" aria-labelledby="s5">
+      <p class="label md:col-span-3">{sectionLabel(5)} <span class="text-line-strong">/ {pad(total)}</span></p>
+      <div class="md:col-span-9">
+        <h2 id="s5" class="display text-[2.25rem] md:text-[3rem]">{f.sessions.title}</h2>
+        <p class="prose-site mt-5 text-lg text-muted">{f.sessions.intro}</p>
+
+        {
+          sessions.length > 0 ? (
+            <ul class="mt-8 grid gap-3" role="list">
+              {sessions.map((s) => (
+                <li class:list={['card flex flex-wrap items-center gap-x-8 gap-y-5 px-6 py-6 sm:px-7', s.full && '!bg-bg']}>
+                  <div class="min-w-0 flex-[1_1_14rem]">
+                    <p class="display text-2xl !tracking-[-0.02em]">{s.day}</p>
+                    <p class="mt-1 font-mono text-sm text-muted">{s.time} · {s.city}</p>
+                  </div>
+                  <div class="min-w-0 flex-[1_1_12rem]">
+                    <div class="seats grid max-w-[14rem] grid-cols-5 gap-1.5" role="img" aria-label={seatsAria(s.taken)}>
+                      {seatRange.map((i) => <span class:list={['seat h-7', i < s.taken && 'is-taken']} />)}
+                    </div>
+                    <p class:list={['mt-2 text-[0.9375rem] font-semibold', s.left === 1 && 'inline-block bg-hi px-1.5 text-on-hi', s.full && 'text-muted']}>{s.state}</p>
+                  </div>
+                  <div class="grid min-w-0 flex-[1_1_18rem] grid-cols-2 gap-3">
+                    {s.soloOpen ? (
+                      <a href={s.soloHref} class="btn btn-primary justify-center whitespace-nowrap !px-3" data-umami-event="formation-book" data-umami-event-offer="solo">{booking.solo.short} · {booking.solo.price} {booking.priceSuffix}</a>
+                    ) : (
+                      <span class="btn btn-primary is-pending justify-center whitespace-nowrap !px-3" aria-disabled="true">{booking.solo.short} · {booking.solo.price} {booking.priceSuffix}</span>
+                    )}
+                    {s.duoOpen ? (
+                      <a href={s.duoHref} class="btn btn-ghost justify-center whitespace-nowrap !px-3" data-umami-event="formation-book" data-umami-event-offer="duo">{booking.duo.short} · {booking.duo.price} {booking.priceSuffix}</a>
+                    ) : (
+                      <span class="btn btn-ghost is-pending justify-center whitespace-nowrap !px-3" aria-disabled="true">{booking.duo.short} · {booking.duo.price} {booking.priceSuffix}</span>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p class="label mt-4 !text-[0.6875rem]">{booking.updated}</p>
+          ) : (
+            <div class="card mt-8 flex flex-wrap items-center gap-x-8 gap-y-5 border-dashed px-6 py-7 sm:px-8">
+              <div class="seats grid w-48 grid-cols-5 gap-1.5" aria-hidden="true">
+                {seatRange.map(() => <span class="seat h-7" />)}
+              </div>
+              <div class="min-w-0 flex-[1_1_18rem]">
+                <p class="display text-xl !tracking-[-0.015em]">{f.sessions.emptyTitle}</p>
+                <p class="mt-1 text-muted">{f.sessions.emptyText}</p>
+              </div>
+            </div>
+          )
+        }
+
+        <ul class="mt-14 grid gap-4 md:grid-cols-3" role="list">
+          {
+            f.prices.items.map((p) => (
+              <li class:list={['card p-7', p.highlight && '!border-accent !bg-accent-soft']}>
+                <p class:list={['label', p.highlight && '!text-accent']}>{p.label}</p>
+                <p class="display mt-3 text-[2.75rem]">
+                  {p.amount} <span class="label">{p.suffix}</span>
+                </p>
+                <p class="mt-2 text-muted">
+                  {p.detail}
+                  {p.link && (
+                    <>
+                      {' '}
+                      <a href={p.link.href} class="font-medium text-accent underline underline-offset-4">{p.link.label}</a>
+                    </>
+                  )}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+        <ul class="dash mt-8 text-[0.9375rem] text-muted" role="list">
+          {f.prices.conditions.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- § 06 Intra -->
+    <section id={sectionIds[5]} class="sec" aria-labelledby="s6">
+      <p class="label md:col-span-3">{sectionLabel(6)} <span class="text-line-strong">/ {pad(total)}</span></p>
+      <div class="grid gap-10 md:col-span-9 lg:grid-cols-12 lg:gap-8">
+        <div class="lg:col-span-5">
+          <h2 id="s6" class="display text-[2.25rem] md:text-[3rem]">{f.intra.title}</h2>
+          <p class="mt-5 text-lg">{f.intra.text}</p>
+          <p class="display mt-7 text-[2.75rem]">{f.intra.price} <span class="label">{f.intra.priceSuffix}</span></p>
+          <p class="mt-4 text-muted">{f.intra.note}</p>
+        </div>
+        <form
+          class="card grid gap-5 p-6 sm:grid-cols-2 sm:p-8 lg:col-span-7"
+          aria-labelledby="s6"
+          method="post"
+          action={f.intra.form.action || undefined}
+        >
+          <label class="field sm:col-span-2">{f.intra.form.company}<input id="intra-company" name="entreprise" type="text" required placeholder={f.intra.form.companyPlaceholder} /></label>
+          <label class="field">{f.intra.form.name}<input id="intra-name" name="nom" type="text" autocomplete="name" required /></label>
+          <label class="field">{f.intra.form.phone}<input id="intra-phone" name="telephone" type="tel" autocomplete="tel" /></label>
+          <label class="field sm:col-span-2">{f.intra.form.email}<input id="intra-email" name="email" type="email" autocomplete="email" required /></label>
+          <label class="field">{f.intra.form.people}
+            <select id="intra-people" name="personnes">
+              {[2, 3, 4, 5, 6].map((n) => <option selected={n === 5}>{n}</option>)}
+            </select>
+          </label>
+          <label class="field">{f.intra.form.dates}<input id="intra-dates" name="dates" type="text" placeholder={f.intra.form.datesPlaceholder} /></label>
+          <label class="field sm:col-span-2">
+            <span>{f.intra.form.message} <span class="font-normal text-muted">{f.intra.form.optional}</span></span>
+            <textarea id="intra-message" name="message" rows="3"></textarea>
+          </label>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-3 sm:col-span-2">
+            <button type="submit" class:list={['btn btn-primary', !f.intra.form.action && 'is-pending']} disabled={!f.intra.form.action}>{f.intra.form.submit}</button>
+            <span class="text-[0.8125rem] text-muted">{f.intra.form.privacy}</span>
+          </div>
+          {
+            !f.intra.form.action && (
+              <p class="text-sm text-muted sm:col-span-2">
+                {f.intra.form.pending}{' '}
+                <a href={f.intra.form.pendingLink.href} class="font-medium text-accent underline underline-offset-4" target="_blank" rel="noopener noreferrer" data-umami-event="cta-calendly" data-umami-event-location="formation-intra">
+                  {f.intra.form.pendingLink.label}
+                  <span class="sr-only"> {site.a11y.externalLink}</span>
+                </a>.
+              </p>
+            )
+          }
+        </form>
+      </div>
+    </section>
+
+    <!-- § 07 Formateur + FAQ -->
+    <section id={sectionIds[6]} class="sec !border-b-0" aria-labelledby="s7">
+      <p class="label md:col-span-3">{sectionLabel(7)} <span class="text-line-strong">/ {pad(total)}</span></p>
+      <div class="grid gap-12 md:col-span-9 lg:grid-cols-2 lg:gap-8">
+        <div>
+          <h2 id="s7" class="display text-[2rem] md:text-[2.5rem]">{f.trainer.title}</h2>
+          <div class="mt-6 flex items-center gap-5">
+            {
+              portrait && (
+                <Picture
+                  src={portrait}
+                  alt={site.a11y.portraitAlt}
+                  width={192}
+                  height={192}
+                  widths={[96, 192]}
+                  sizes="96px"
+                  formats={['avif', 'webp']}
+                  fallbackFormat="jpg"
+                  loading="lazy"
+                  class="h-24 w-24 flex-none rounded-md border border-line object-cover"
+                />
+              )
+            }
+            <p>
+              <strong class="display text-xl !tracking-[-0.015em]">{f.trainer.name}</strong><br />
+              <span class="text-muted">{f.trainer.org}</span>
+            </p>
+          </div>
+          <p class="prose-site mt-6">{f.trainer.bio}</p>
+          <p class="mt-5">
+            <a href={resolveHref(f.trainer.more.href)} class="font-mono text-sm text-accent underline-offset-4 hover:underline">{f.trainer.more.label} →</a>
+          </p>
+        </div>
+        <div>
+          <h2 class="display text-[2rem] md:text-[2.5rem]">{f.faq.title}</h2>
+          <ul class="mt-4 border-t border-line" role="list">
+            {
+              f.faq.items.map((item, i) => (
+                <li class="border-b border-line">
+                  <details class="faq" open={i === 0}>
+                    <summary class="flex min-h-14 cursor-pointer list-none items-baseline gap-4 py-4">
+                      <h3 class="flex-1 text-[1.0625rem] font-semibold">{item.q}</h3>
+                      <span class="faq-mark font-mono text-lg text-muted" aria-hidden="true" />
+                    </summary>
+                    <p class="pb-5 text-muted">{item.a}</p>
+                  </details>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Closing call to action -->
+  <section class="bg-accent text-on-accent">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-4 py-14 sm:px-6 lg:px-8">
+      <p class="display max-w-[22ch] text-[clamp(1.75rem,3.4vw,2.75rem)]">{f.cta.title}</p>
+      <div class="flex flex-wrap gap-3">
+        <a href={f.cta.primary.href} class="btn cta-light">{f.cta.primary.label}</a>
+        <a href={resolveHref(f.cta.secondary.href)} class="btn cta-outline" download={f.hero.ctaPdf.fileName} type="application/pdf" data-umami-event="formation-pdf" data-umami-event-location="cta">
+          <Icon name="download" />
+          {f.cta.secondary.label}
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sec {
+    display: grid;
+    gap: 1rem;
+    padding-block: 5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (min-width: 48rem) {
+    .sec {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .sec {
+      padding-block: 6.5rem;
+    }
+  }
+
+  .dash {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .dash li {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .dash li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.8em;
+    width: 0.75rem;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .seat {
+    display: block;
+    border-radius: 0.25rem;
+    border: 1.5px dashed var(--line-strong);
+    background: var(--bg-elevated);
+  }
+
+  .seat.is-taken {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+  }
+
+  .prog {
+    display: grid;
+    grid-template-columns: 4.5rem 4.5rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+    padding-block: 1.125rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .prog.is-main {
+    margin-inline: -1rem;
+    padding: 1.375rem 1rem;
+    border-radius: 0.375rem;
+    border-bottom-color: transparent;
+    background: var(--accent-soft);
+  }
+
+  @media (max-width: 30rem) {
+    .prog {
+      grid-template-columns: 4rem minmax(0, 1fr);
+    }
+
+    .prog > .label {
+      display: none;
+    }
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: 0.375rem;
+    padding: 0.7rem 0.75rem;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--muted);
+  }
+
+  .is-pending {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .is-pending:hover {
+    transform: none;
+  }
+
+  .cta-light {
+    background: var(--bg-elevated);
+    color: var(--fg);
+  }
+
+  .cta-outline {
+    border-color: color-mix(in srgb, var(--on-accent) 60%, transparent);
+    color: var(--on-accent);
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-mark::before {
+    content: "+";
+  }
+
+  .faq[open] .faq-mark::before {
+    content: "−";
+  }
+
+  .faq summary:hover h3 {
+    color: var(--accent);
+  }
+</style>

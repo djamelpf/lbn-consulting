@@ -1,0 +1,283 @@
+{
+  "meta": {
+    "title": "Formation IA pour dirigeants de TPE à Lille | L'IA, les bases. Sans le jargon.",
+    "description": "Formation IA d'une demi-journée pour dirigeants de TPE dans la métropole lilloise : comprendre l'IA sans jargon et repartir avec votre premier assistant. 5 places, 190 € HT.",
+    "courseName": "L'IA, les bases. Sans le jargon.",
+    "courseDescription": "Formation de 4 heures en présentiel pour les dirigeants de TPE (artisans, commerçants, entreprises de services) : comprendre l'IA, bien formuler ses demandes, construire son premier assistant et trouver des clients avec l'IA."
+  },
+  "breadcrumb": {
+    "home": "Accueil",
+    "current": "Formation"
+  },
+  "hero": {
+    "eyebrow": "Formation · Demi-journée · Dirigeants de TPE",
+    "title": "L'IA, les bases.",
+    "highlight": "Sans le jargon.",
+    "hook": "En une demi-journée, vous comprenez ce que l'IA peut faire pour votre entreprise, et vous repartez avec votre premier assistant qui travaille pour vous.",
+    "text": "Les devis, les relances de factures, les mails du soir : ce qui vous prend vos soirées, un assistant peut en faire une bonne partie.",
+    "ctaDates": {
+      "label": "Voir les prochaines dates",
+      "href": "#dates"
+    },
+    "ctaPdf": {
+      "label": "Télécharger la fiche (PDF)",
+      "href": "/formation/fiche-formation-ia-dirigeants-tpe-lille.pdf",
+      "fileName": "Fiche-formation-IA-LBN-Consulting.pdf"
+    },
+    "facts": [
+      {
+        "label": "Durée",
+        "value": "4 heures"
+      },
+      {
+        "label": "Horaire",
+        "value": "13h30 – 17h30"
+      },
+      {
+        "label": "Groupe",
+        "value": "5 personnes"
+      },
+      {
+        "label": "Lieu",
+        "value": "Métropole lilloise"
+      }
+    ]
+  },
+  "booking": {
+    "seats": 5,
+    "nextLabel": "Prochaine session",
+    "emptyTitle": "Prochaines dates bientôt annoncées",
+    "emptyText": "5 places par session. Téléchargez la fiche en attendant : tout le programme y est.",
+    "seatsLeft": "Encore {n} places",
+    "lastSeat": "Dernière place",
+    "full": "Complète · session confirmée",
+    "seatsAria": "{taken} places prises sur {total}",
+    "updated": "Mis à jour à chaque inscription",
+    "confirmNote": "La session est confirmée dès que les 5 places sont prises. Sinon, vous êtes remboursé 7 jours avant.",
+    "solo": {
+      "label": "Je réserve",
+      "short": "Solo",
+      "price": 190
+    },
+    "duo": {
+      "label": "On vient à deux",
+      "short": "Duo",
+      "price": 320
+    },
+    "priceSuffix": "€ HT",
+    "pending": "Réservation en ligne bientôt disponible",
+    "payNote": "Paiement sécurisé Stripe · facture envoyée automatiquement"
+  },
+  "audience": {
+    "title": "Pour qui",
+    "paragraphs": [
+      "Les dirigeants de petites entreprises : artisans, commerçants, entreprises de services. Vous n'avez ni le temps ni l'envie de devenir informaticien, et vous voulez savoir, concrètement, ce que l'IA peut faire à votre place.",
+      "**Aucun prérequis.** Que vous n'ayez jamais ouvert ChatGPT ou que vous l'utilisiez tous les jours, la session part de votre niveau. Une semaine avant, un court questionnaire permet de la préparer à partir de vos vrais besoins."
+    ]
+  },
+  "skills": {
+    "title": "Ce que vous saurez faire",
+    "items": [
+      "Comprendre les mots qu'on entend partout (prompt, agent, connecteur…) sans vous sentir largué.",
+      "Choisir le bon assistant, et savoir combien il coûte vraiment.",
+      "Formuler une demande qui donne un résultat utile du premier coup.",
+      "Confier une tâche répétitive à un assistant qui la fait seul, chaque semaine.",
+      "Utiliser l'IA sans risque pour vos données et celles de vos clients."
+    ]
+  },
+  "takeaways": {
+    "title": "Ce que vous emportez",
+    "items": [
+      "**Votre assistant**, qui tourne dans votre propre outil.",
+      "**10 prospects** près de chez vous et 3 messages prêts à envoyer.",
+      "Le support et le lexique de l'IA en PDF.",
+      "==Un mois de questions par e-mail== après la session."
+    ]
+  },
+  "examples": {
+    "title": "Des assistants construits par de vrais dirigeants",
+    "intro": "Quelques tâches que des participants ont confiées à leur assistant, qui les fait seul, au bon moment.",
+    "items": [
+      {
+        "when": "Lundi, 8h",
+        "what": "Les factures à relancer, avec un brouillon de relance pour chacune."
+      },
+      {
+        "when": "Chaque matin",
+        "what": "Les mails clients qui attendent une réponse, résumés en 5 lignes."
+      },
+      {
+        "when": "Vendredi",
+        "what": "Le planning chantier de la semaine suivante."
+      },
+      {
+        "when": "Avant la TVA",
+        "what": "La liste des factures arrivées en retard."
+      }
+    ]
+  },
+  "program": {
+    "title": "Un après-midi, cinq temps.",
+    "intro": "De 13h30 à 17h30, à cinq autour de la table, chacun sur son ordinateur.",
+    "items": [
+      {
+        "time": "13h30",
+        "duration": "15 min",
+        "title": "Accueil",
+        "text": "Café, ordinateurs branchés, comptes ouverts. Chacun présente son entreprise et la tâche qui lui prend ses soirées."
+      },
+      {
+        "time": "13h45",
+        "duration": "45 min",
+        "title": "1 · Comprendre",
+        "text": "Ce qu'est l'IA et où elle en est dans votre métier. Les grands assistants (ChatGPT, Gemini, Claude, Copilot, Mistral) et leur prix. Vos données et vos clients : ce que dit la loi, ce qu'il ne faut jamais faire."
+      },
+      {
+        "time": "14h30",
+        "duration": "25 min",
+        "title": "2 · Pratiquer",
+        "text": "Bien parler à l'IA, sur vos vrais cas : relancer une facture, répondre à un avis Google, transformer des notes de visite en devis."
+      },
+      {
+        "time": "14h55",
+        "duration": "25 min",
+        "title": "3 · Imaginer",
+        "text": "Ce que vous faites déjà avec l'IA et ce que vous voudriez lui confier. Deux démonstrations d'assistants qui travaillent seuls au quotidien."
+      },
+      {
+        "time": "15h20",
+        "duration": "15 min",
+        "title": "Pause",
+        "text": "",
+        "pause": true
+      },
+      {
+        "time": "15h35",
+        "duration": "75 min",
+        "title": "4 · Faire : construisez votre assistant",
+        "text": "Sur papier, sa fiche : sa mission, ce qu'il sait, ce qu'il fait, quand, et ce qu'il n'a pas le droit de faire. Puis sur votre ordinateur, accompagné : vous le construisez, le testez et le corrigez jusqu'à ce qu'il tourne seul.",
+        "main": true
+      },
+      {
+        "time": "16h50",
+        "duration": "25 min",
+        "title": "5 · Trouver des clients avec l'IA",
+        "text": "Vos 10 prochains prospects près de chez vous et un premier message personnalisé. L'IA cherche et rédige, vous choisissez et vous envoyez."
+      },
+      {
+        "time": "17h15",
+        "duration": "15 min",
+        "title": "Clôture",
+        "text": "Votre premier pas dès demain, et vos questions."
+      }
+    ]
+  },
+  "sessions": {
+    "title": "Prochaines dates",
+    "intro": "5 places par session. Elle est confirmée dès qu'elle est complète ; sinon, 7 jours avant, vous êtes remboursé intégralement et on vous propose la date suivante.",
+    "emptyTitle": "Les prochaines dates arrivent très bientôt.",
+    "emptyText": "Chaque date est annoncée ici, avec son lieu dans la métropole lilloise. Vous pouvez aussi faire venir la formation dans vos locaux.",
+    "list": []
+  },
+  "prices": {
+    "items": [
+      {
+        "label": "Solo",
+        "amount": "190 €",
+        "suffix": "HT",
+        "detail": "Une place."
+      },
+      {
+        "label": "Duo",
+        "amount": "320 €",
+        "suffix": "HT",
+        "detail": "Deux places, avec un associé ou un salarié."
+      },
+      {
+        "label": "Dans vos locaux",
+        "amount": "950 €",
+        "suffix": "HT",
+        "detail": "Forfait jusqu'à 6 personnes, à la date de votre choix.",
+        "highlight": true,
+        "link": {
+          "label": "Faire une demande",
+          "href": "#intra"
+        }
+      }
+    ],
+    "conditions": [
+      "Inscription et paiement en ligne. La facture vous est envoyée automatiquement par e-mail.",
+      "Le lieu, dans la métropole lilloise, est indiqué sur chaque date. L'adresse exacte et ce qu'il faut apporter arrivent avec la convocation.",
+      "À apporter : votre ordinateur portable chargé et un compte gratuit ChatGPT, Gemini ou Claude (mode d'emploi joint à la convocation)."
+    ]
+  },
+  "intra": {
+    "title": "Dans vos locaux, avec votre équipe",
+    "text": "Le même après-midi, chez vous, pour un groupe de 6 personnes maximum, vous compris. Les exemples partent de votre métier et de vos outils.",
+    "price": "950 €",
+    "priceSuffix": "HT · forfait jusqu'à 6 personnes",
+    "note": "Votre demande arrive directement chez Djamel, qui vous recontacte pour caler la date. Le paiement se fait ensuite en ligne, comme pour une session ouverte.",
+    "form": {
+      "action": "",
+      "company": "Entreprise et métier",
+      "companyPlaceholder": "Ex. Menuiserie Dubois, artisan menuisier",
+      "name": "Votre nom",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "people": "Nombre de personnes",
+      "dates": "Dates souhaitées",
+      "datesPlaceholder": "Ex. un mardi de février",
+      "message": "Ce que vous aimeriez confier à l'IA",
+      "optional": "(facultatif)",
+      "submit": "Envoyer ma demande",
+      "privacy": "Vos informations servent uniquement à vous répondre.",
+      "pending": "Le formulaire sera actif très prochainement. En attendant, réservez un créneau d'échange :",
+      "pendingLink": {
+        "label": "prendre rendez-vous",
+        "href": "https://calendly.com/oursroux/echange-avec-djamel-labani"
+      }
+    }
+  },
+  "trainer": {
+    "title": "Votre formateur",
+    "name": "Djamel Labani",
+    "org": "LBN Consulting, Lille",
+    "bio": "Il accompagne des entreprises dans l'organisation de leur travail et utilise au quotidien des assistants IA qu'il a construits lui-même, pour la prospection comme pour ses rapports. Il explique l'IA comme il l'utilise : simplement, sur des cas concrets.",
+    "more": {
+      "label": "Son parcours",
+      "href": "/#parcours"
+    }
+  },
+  "faq": {
+    "title": "Vos questions",
+    "items": [
+      {
+        "q": "Je n'ai jamais utilisé ChatGPT. C'est pour moi ?",
+        "a": "Oui. Il n'y a aucun prérequis : on part de votre niveau, et le questionnaire envoyé une semaine avant sert à préparer la session pour vous."
+      },
+      {
+        "q": "Et si la session n'est pas complète ?",
+        "a": "Sept jours avant, vous êtes remboursé intégralement, automatiquement, et on vous propose la date suivante."
+      },
+      {
+        "q": "Comment je reçois ma facture ?",
+        "a": "Par e-mail, automatiquement, juste après le paiement."
+      },
+      {
+        "q": "Je peux venir avec un associé ou un salarié ?",
+        "a": "Oui, c'est la formule duo : deux places pour 320 € HT. Au-delà, la formation dans vos locaux est souvent plus simple."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Récupérez vos soirées.",
+    "primary": {
+      "label": "Voir les prochaines dates",
+      "href": "#dates"
+    },
+    "secondary": {
+      "label": "La fiche en PDF",
+      "href": "/formation/fiche-formation-ia-dirigeants-tpe-lille.pdf"
+    }
+  }
+}

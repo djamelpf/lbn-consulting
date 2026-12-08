@@ -1,7 +1,7 @@
 # lbn-consulting.com — site de Djamel Labani
 
-Site vitrine one-page, bilingue (FR par défaut, EN sur `/en/`), 100 % statique.
-Il présente Djamel Labani, LBN Consulting et Le Berceau de Location.
+Site vitrine bilingue (FR par défaut, EN sur `/en/`), 100 % statique.
+Il présente Djamel Labani, LBN Consulting et Le Berceau de Location, et la formation « L'IA, les bases. Sans le jargon. » sur [`/formation/`](src/pages/formation.astro) (page en français uniquement).
 
 - **Stack** : [Astro 7](https://astro.build) + Tailwind CSS 4 + TypeScript, animations en CSS natif (+ un peu de JS progressif), `prefers-reduced-motion` respecté.
 - **Hébergement** : GitHub Pages, déploiement automatique par GitHub Actions à chaque push sur `main`.
@@ -30,6 +30,7 @@ Tout le texte vit dans des fichiers séparés, jamais dans les composants.
 | Textes de la page (EN) | [`src/content/site/en.json`](src/content/site/en.json) |
 | Mentions légales (FR) | [`src/content/legal/fr.md`](src/content/legal/fr.md) |
 | Legal notice (EN) | [`src/content/legal/en.md`](src/content/legal/en.md) |
+| Page Formation (FR uniquement) | [`src/content/formation/fr.json`](src/content/formation/fr.json) |
 
 Les deux JSON ont exactement la même structure, validée au build par le schéma de
 [`src/content.config.ts`](src/content.config.ts) : une clé manquante ou un type incorrect fait échouer `npm run build` avec un message explicite.
@@ -42,6 +43,32 @@ Quelques repères :
 - `expertise.items[].icon` prend une valeur parmi celles d'[`src/components/Icon.astro`](src/components/Icon.astro) (`compass`, `map`, `search`, `layers`, `gauge`, `users`…). Pour ajouter une icône, ajoutez son tracé SVG dans ce fichier.
 - `journey.items[].current: true` affiche le marqueur « en cours » (carré jaune acide).
 - Les liens internes s'écrivent sans préfixe (`/mentions-legales/`) : le préfixe de déploiement est ajouté automatiquement.
+
+## Page Formation (`/formation/`)
+
+Tout le texte est dans [`src/content/formation/fr.json`](src/content/formation/fr.json), validé au build par le schéma `formation` de [`src/content.config.ts`](src/content.config.ts). Dans les textes, `**gras**` et `==surligné==` sont interprétés.
+
+- **Fiche PDF** : [`public/formation/fiche-formation-ia-dirigeants-tpe-lille.pdf`](public/formation/fiche-formation-ia-dirigeants-tpe-lille.pdf). Remplacez le fichier en gardant le même nom ; les boutons « Télécharger la fiche » (page Formation et accueil) pointent dessus.
+- **Sessions** : `sessions.list`. Vide, la page affiche « Les prochaines dates arrivent très bientôt ». Chaque session :
+  ```json
+  {
+    "id": "2027-01-21-lille",
+    "start": "2027-01-21T13:30:00+01:00",
+    "end": "2027-01-21T17:30:00+01:00",
+    "venue": "Nom du lieu",
+    "city": "Lille",
+    "address": "facultatif",
+    "postalCode": "facultatif",
+    "taken": 3,
+    "status": "ouverte",
+    "soloHref": "lien de paiement Stripe solo",
+    "duoHref": "lien de paiement Stripe duo"
+  }
+  ```
+  `status` vaut `ouverte`, `complete` ou `annulee` (une session annulée ou passée n'est pas affichée). Les 5 cases de places, l'état (« Encore 2 places », « Dernière place », « Complète ») et le balisage schema.org `EducationEvent` sont calculés à partir de `taken`. Le bouton duo se désactive automatiquement quand il reste une place. Un lien Stripe vide affiche le bouton grisé.
+- **Mise à jour des places** : le site reste statique. n8n écrit les sessions dans ce fichier (depuis Notion) puis relance la construction à chaque changement (session ouverte ou modifiée, paiement, session complète ou annulée). La page est à jour 1 à 2 minutes après chaque inscription ; c'est Stripe qui empêche de vendre une place en trop (liens désactivés à 5 inscrits).
+- **Formulaire de demande intra** : `intra.form.action` reçoit l'adresse du webhook n8n. Vide, le formulaire s'affiche mais le bouton reste grisé, avec un lien vers la prise de rendez-vous.
+- Le lien « Formation » du menu est l'entrée `formation` de `nav.items` ; la section d'accueil correspondante est `training` dans les JSON du site.
 
 ## Ajouter ou changer les photos
 
@@ -117,7 +144,7 @@ src/
 ├── assets/fonts/       # TTF utilisées pour l'image Open Graph
 ├── components/         # header, footer, sections…
 ├── layouts/Base.astro  # <head>, SEO, polices, JSON-LD
-├── pages/              # routes : /, /en/, /mentions-legales/, /en/legal-notice/, /og/*.png
+├── pages/              # routes : /, /en/, /formation/, /mentions-legales/, /en/legal-notice/, /og/*.png
 ├── scripts/site.ts     # enrichissements JS (reveal, compteurs, connecteurs, menu)
 └── styles/global.css   # tokens de design, Tailwind, animations
 ```
@@ -133,12 +160,12 @@ Cibles principales : « coach produit Lille », « coach agile Lille », « prod
 - **Textes** : les titres, descriptions, mots-clés et zones desservies sont dans `meta` de chaque JSON (`title`, `description`, `jobTitle`, `keywords`, `areaServed`). Gardez le titre sous 60 caractères et la description sous 160.
 - **H1** : la ligne de mots-clés (`hero.eyebrow`) et le nom forment ensemble le titre principal de la page.
 - **FAQ** : la section `faq` répond aux questions que les gens tapent dans Google ; ajoutez-en si de nouvelles questions reviennent.
-- **Données structurées** (schema.org) générées dans `src/components/HomePage.astro` : `WebSite`, `ProfilePage`, `Person`, `ProfessionalService` (LBN Consulting, avec adresse, coordonnées GPS, zone desservie et services), `FAQPage`, et `BreadcrumbList` sur les mentions légales.
+- **Données structurées** (schema.org) générées dans `src/components/HomePage.astro` : `WebSite`, `ProfilePage`, `Person`, `ProfessionalService` (LBN Consulting, avec adresse, coordonnées GPS, zone desservie et services), `FAQPage`, et `BreadcrumbList` sur les mentions légales. La page Formation (`src/pages/formation.astro`) génère `Course`, un `EducationEvent` par session ouverte (dates, lieu, places restantes, prix HT), `FAQPage` et `BreadcrumbList`. Cible : « formation IA TPE Lille ».
 - **Technique** : `sitemap-index.xml` avec `lastmod` et `hreflang`, `robots.txt`, balises `canonical`/`hreflang`, meta `robots`, géolocalisation (`geo.*`), favicons (`favicon.ico`, PNG, `site.webmanifest`), page 404 en `noindex`.
 - **Indexation** : propriété Google Search Console sur `https://www.lbn-consulting.com/` (fichier de vérification dans `public/`), sitemap soumis ; IndexNow (Bing, Yandex) avec la clé du fichier `public/<clé>.txt`.
 
 Pour annoncer une mise à jour à Bing et Yandex après un déploiement :
 
 ```bash
-KEY=$(basename public/*.txt .txt); curl -s -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' -d "{\"host\":\"www.lbn-consulting.com\",\"key\":\"$KEY\",\"urlList\":[\"https://www.lbn-consulting.com/\",\"https://www.lbn-consulting.com/en/\"]}"
+KEY=$(basename public/*.txt .txt); curl -s -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' -d "{\"host\":\"www.lbn-consulting.com\",\"key\":\"$KEY\",\"urlList\":[\"https://www.lbn-consulting.com/\",\"https://www.lbn-consulting.com/en/\",\"https://www.lbn-consulting.com/formation/\"]}"
 ```

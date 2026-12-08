@@ -2,8 +2,8 @@
 import '../styles/global.css';
 import { Font } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import type { Locale } from '../lib/i18n';
-import { alternatePath, htmlLang, ogLocale, otherLocale, resolveHref } from '../lib/i18n';
+import type { Locale, PageKind } from '../lib/i18n';
+import { alternatePath, frenchOnlyKinds, htmlLang, ogLocale, otherLocale, resolveHref } from '../lib/i18n';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
@@ -11,7 +11,7 @@ import Analytics from '../components/Analytics.astro';
 interface Props {
   locale: Locale;
   data: CollectionEntry<'site'>['data'];
-  kind: 'home' | 'legal';
+  kind: PageKind;
   title: string;
   description: string;
   /** Extra JSON-LD objects to add to the @graph */
@@ -26,11 +26,14 @@ const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site);
 const ogImage = new URL(resolveHref(`/og/${locale}.png`), site);
 const other = otherLocale(locale);
-const alternates: { lang: string; href: URL }[] = [
-  { lang: htmlLang[locale], href: canonical },
-  { lang: htmlLang[other], href: new URL(alternatePath(other, kind), site) },
-  { lang: 'x-default', href: new URL(alternatePath('fr', kind), site) },
-];
+// French-only pages (e.g. /formation/) have no English equivalent: no hreflang pair.
+const alternates: { lang: string; href: URL }[] = frenchOnlyKinds.includes(kind)
+  ? []
+  : [
+      { lang: htmlLang[locale], href: canonical },
+      { lang: htmlLang[other], href: new URL(alternatePath(other, kind), site) },
+      { lang: 'x-default', href: new URL(alternatePath('fr', kind), site) },
+    ];
 
 const graph = {
   '@context': 'https://schema.org',

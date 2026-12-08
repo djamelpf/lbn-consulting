@@ -29,9 +29,16 @@ export function isExternal(href: string): boolean {
   return /^https?:/.test(href);
 }
 
-/** Path of the same page in the other locale (one-page site: home ↔ home, legal ↔ legal). */
-export function alternatePath(locale: Locale, kind: 'home' | 'legal'): string {
+/** Kind of page, used for navigation and language alternates. */
+export type PageKind = 'home' | 'legal' | 'formation';
+
+/** French-only pages: no English alternate, the language switch leads to the English home. */
+export const frenchOnlyKinds: PageKind[] = ['formation'];
+
+/** Path of the same page in the other locale (home ↔ home, legal ↔ legal, formation → FR page or EN home). */
+export function alternatePath(locale: Locale, kind: PageKind): string {
   if (kind === 'home') return homePath(locale);
+  if (kind === 'formation') return locale === 'fr' ? resolveHref('/formation/') : homePath(locale);
   return resolveHref(locale === 'fr' ? '/mentions-legales/' : '/en/legal-notice/');
 }
 

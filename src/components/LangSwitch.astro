@@ -1,10 +1,10 @@
 ---
-import type { Locale } from '../lib/i18n';
+import type { Locale, PageKind } from '../lib/i18n';
 import { alternatePath } from '../lib/i18n';
 
 interface Props {
   locale: Locale;
-  kind: 'home' | 'legal';
+  kind: PageKind;
   label: string;
   class?: string;
 }
