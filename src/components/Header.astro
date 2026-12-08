@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import type { Locale } from '../lib/i18n';
+import type { Locale, PageKind } from '../lib/i18n';
 import { homePath } from '../lib/i18n';
 import Icon from './Icon.astro';
 import LangSwitch from './LangSwitch.astro';
@@ -8,14 +8,16 @@ import LangSwitch from './LangSwitch.astro';
 interface Props {
   locale: Locale;
   data: CollectionEntry<'site'>['data'];
-  kind: 'home' | 'legal';
+  kind: PageKind;
 }
 
 const { locale, data, kind } = Astro.props;
 const home = homePath(locale);
 const pad = (n: number) => String(n).padStart(2, '0');
-// On the legal page, section links point back to the home page anchors.
+// Outside the home page, section links point back to the home page anchors.
 const anchor = (id: string) => (kind === 'home' ? `#${id}` : `${home}#${id}`);
+// On a page of its own (e.g. /formation/), its nav entry is marked as the current page.
+const isCurrentPage = (id: string) => kind !== 'home' && kind === id;
 ---
 
 <header class="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
@@ -26,11 +28,11 @@ const anchor = (id: string) => (kind === 'home' ? `#${id}` : `${home}#${id}`);
     </a>
 
     <nav aria-label={data.a11y.mainNav} class="ml-auto hidden xl:block" id="site-nav">
-      <ul class="flex items-center gap-5">
+      <ul class="flex items-center gap-4 2xl:gap-5">
         {
           data.nav.items.map((item, i) => (
             <li>
-              <a href={anchor(item.id)} class="nav-link whitespace-nowrap font-mono text-xs font-medium uppercase tracking-[0.1em] text-muted hover:text-fg" data-nav={item.id} data-umami-event="nav-click" data-umami-event-section={item.id}>
+              <a href={anchor(item.id)} class="nav-link whitespace-nowrap font-mono text-xs font-medium uppercase tracking-[0.1em] text-muted hover:text-fg" data-nav={item.id} aria-current={isCurrentPage(item.id) ? 'page' : undefined} data-umami-event="nav-click" data-umami-event-section={item.id}>
                 <span class="text-accent" aria-hidden="true">{pad(i + 1)} </span>
                 {item.label}
               </a>
@@ -51,12 +53,12 @@ const anchor = (id: string) => (kind === 'home' ? `#${id}` : `${home}#${id}`);
         rel="noopener noreferrer me"
       >
         <Icon name="linkedin" />
-        <span class="hidden sm:inline">{data.nav.cta.label}</span>
+        <span class="hidden sm:inline xl:hidden 2xl:inline">{data.nav.cta.label}</span>
         <span class="sr-only"> {data.a11y.externalLink}</span>
       </a>
       <button
         type="button"
-        class="btn btn-ghost !min-h-10 !px-3 xl:hidden"
+        class="btn btn-ghost !min-h-10 !px-3 xl:!hidden"
         aria-expanded="false"
         aria-controls="mobile-nav"
         data-menu-toggle
@@ -75,7 +77,7 @@ const anchor = (id: string) => (kind === 'home' ? `#${id}` : `${home}#${id}`);
       {
         data.nav.items.map((item, i) => (
           <li>
-            <a href={anchor(item.id)} class="flex min-h-12 items-center gap-3 rounded-md px-2 font-mono text-sm uppercase tracking-[0.1em] text-fg hover:bg-accent-soft" data-umami-event="nav-click" data-umami-event-section={item.id} data-umami-event-menu="mobile">
+            <a href={anchor(item.id)} class="flex min-h-12 items-center gap-3 rounded-md px-2 font-mono text-sm uppercase tracking-[0.1em] text-fg hover:bg-accent-soft" aria-current={isCurrentPage(item.id) ? 'page' : undefined} data-umami-event="nav-click" data-umami-event-section={item.id} data-umami-event-menu="mobile">
               <span class="text-accent" aria-hidden="true">{pad(i + 1)}</span>
               {item.label}
             </a>

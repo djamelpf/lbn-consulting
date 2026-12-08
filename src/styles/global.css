@@ -354,11 +354,13 @@ html.js [data-reveal].is-visible {
   transition: transform 250ms var(--ease-out);
 }
 
-.nav-link[aria-current="true"] {
+.nav-link[aria-current="true"],
+.nav-link[aria-current="page"] {
   color: var(--fg);
 }
 
-.nav-link[aria-current="true"]::before {
+.nav-link[aria-current="true"]::before,
+.nav-link[aria-current="page"]::before {
   transform: translateY(-50%) scaleX(1);
 }
 

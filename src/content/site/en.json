@@ -21,7 +21,8 @@
       "Scaled agile",
       "Product roadmap",
       "DORA metrics",
-      "Product manager mentoring"
+      "Product manager mentoring",
+      "AI training for small business owners"
     ],
     "areaServed": [
       "Lille",
@@ -66,6 +67,10 @@
         "label": "LBN Consulting"
       },
       {
+        "id": "training",
+        "label": "Training"
+      },
+      {
         "id": "faq",
         "label": "FAQ"
       },
@@ -80,7 +85,7 @@
     }
   },
   "hero": {
-    "eyebrow": "Product coach, agile coach & committed founder · Lille",
+    "eyebrow": "Product coach, agile coach, AI trainer & committed founder · Lille",
     "name": "Djamel Labani",
     "role": "Product Coach & committed founder",
     "hook": "I step in where things get stuck.",
@@ -250,6 +255,13 @@
     "intro": "The short version. The full story, mission by mission, is on LinkedIn.",
     "items": [
       {
+        "period": "Since Dec. 2026",
+        "role": "AI Trainer",
+        "org": "LBN Consulting",
+        "detail": "“L'IA, les bases. Sans le jargon.” (AI basics, no jargon): a half-day course helping small business owners hand their repetitive tasks to an AI assistant.",
+        "current": true
+      },
+      {
         "period": "Since Dec. 2025",
         "role": "Product Coach",
         "org": "Boulanger",
@@ -310,7 +322,7 @@
         },
         {
           "title": "Trainer",
-          "detail": "VISIPLUS academy, product management and agility."
+          "detail": "VISIPLUS academy (product management and agility) and LBN Consulting (AI for small business owners)."
         },
         {
           "title": "Nord Agile",
@@ -358,7 +370,7 @@
   },
   "lbn": {
     "title": "LBN Consulting",
-    "text": "My consulting company, based in Lille: the structure behind my freelance product coaching, agile coaching and product management work.",
+    "text": "My consulting company, based in Lille: the structure behind my freelance product coaching, agile coaching and product management work, and my training courses.",
     "activities": [
       {
         "title": "Agile and product coaching",
@@ -391,6 +403,47 @@
         "value": "2023"
       }
     ]
+  },
+  "training": {
+    "title": "Training",
+    "intro": "A half-day course, taught in French, for owners of very small businesses who want to know what AI can concretely do for them.",
+    "name": "L'IA, les bases.",
+    "highlight": "Sans le jargon.",
+    "text": "AI basics, without the jargon. You finally understand what AI can do for your business, and you leave with your first assistant working for you: quotes, invoice reminders, late-evening emails.",
+    "facts": [
+      {
+        "label": "Length",
+        "value": "4 hours"
+      },
+      {
+        "label": "Time",
+        "value": "1:30 – 5:30 pm"
+      },
+      {
+        "label": "Group",
+        "value": "5 people"
+      },
+      {
+        "label": "Where",
+        "value": "Lille area"
+      }
+    ],
+    "pointsTitle": "What you leave with",
+    "points": [
+      "Your own assistant, running in your own tools.",
+      "10 prospects near you and 3 messages ready to send.",
+      "A month of questions by email after the session."
+    ],
+    "prices": "€190 excl. VAT per seat · €320 for two · €950 at your premises, up to 6 people",
+    "cta": {
+      "label": "See the course (in French)",
+      "href": "/formation/"
+    },
+    "ctaPdf": {
+      "label": "Course sheet (PDF, French)",
+      "href": "/formation/fiche-formation-ia-dirigeants-tpe-lille.pdf",
+      "fileName": "Fiche-formation-IA-LBN-Consulting.pdf"
+    }
   },
   "contact": {
     "title": "Contact",
@@ -456,7 +509,7 @@
       },
       {
         "q": "What kind of engagements do you offer?",
-        "a": "Freelance product coaching and agile coaching engagements through LBN Consulting, transformation support (OKRs, Quarter Planning, multi-team synchronisation, delivery), mentoring for Product Managers and Product Owners, and training in product management and agility."
+        "a": "Freelance product coaching and agile coaching engagements through LBN Consulting, transformation support (OKRs, Quarter Planning, multi-team synchronisation, delivery), mentoring for Product Managers and Product Owners, and training in product management, agility and AI for small business owners."
       },
       {
         "q": "Do you work with startups as well as large companies?",

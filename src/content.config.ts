@@ -110,6 +110,19 @@ const site = defineCollection({
       legal: link,
       facts: z.array(z.object({ label: z.string(), value: z.string() })),
     }),
+    training: z.object({
+      title: z.string(),
+      intro: z.string(),
+      name: z.string(),
+      highlight: z.string(),
+      text: z.string(),
+      facts: z.array(z.object({ label: z.string(), value: z.string() })),
+      pointsTitle: z.string(),
+      points: z.array(z.string()),
+      prices: z.string(),
+      cta: link,
+      ctaPdf: link.extend({ fileName: z.string() }),
+    }),
     contact: z.object({
       title: z.string(),
       text: z.string(),
@@ -136,6 +149,131 @@ const site = defineCollection({
   }),
 });
 
+const text = z.string();
+const priceOption = z.object({ label: text, short: text, price: z.number() });
+
+/**
+ * Training page (/formation/), French only: src/content/formation/fr.json.
+ * In texts, **bold** and ==highlight== are rendered.
+ * sessions.list is written by the n8n workflow before each build (empty = "dates coming soon").
+ */
+const formation = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/formation' }),
+  schema: z.object({
+    meta: z.object({ title: text, description: text, courseName: text, courseDescription: text }),
+    breadcrumb: z.object({ home: text, current: text }),
+    hero: z.object({
+      eyebrow: text,
+      title: text,
+      highlight: text,
+      hook: text,
+      text: text,
+      ctaDates: link,
+      ctaPdf: link.extend({ fileName: text }),
+      facts: z.array(z.object({ label: text, value: text })),
+    }),
+    booking: z.object({
+      seats: z.number().int().positive(),
+      nextLabel: text,
+      emptyTitle: text,
+      emptyText: text,
+      seatsLeft: text,
+      lastSeat: text,
+      full: text,
+      seatsAria: text,
+      updated: text,
+      confirmNote: text,
+      solo: priceOption,
+      duo: priceOption,
+      priceSuffix: text,
+      pending: text,
+      payNote: text,
+    }),
+    audience: z.object({ title: text, paragraphs: z.array(text) }),
+    skills: z.object({ title: text, items: z.array(text) }),
+    takeaways: z.object({ title: text, items: z.array(text) }),
+    examples: z.object({ title: text, intro: text, items: z.array(z.object({ when: text, what: text })) }),
+    program: z.object({
+      title: text,
+      intro: text,
+      items: z.array(
+        z.object({
+          time: text,
+          duration: text,
+          title: text,
+          text: text,
+          pause: z.boolean().optional(),
+          main: z.boolean().optional(),
+        }),
+      ),
+    }),
+    sessions: z.object({
+      title: text,
+      intro: text,
+      emptyTitle: text,
+      emptyText: text,
+      list: z.array(
+        z.object({
+          id: text,
+          /** ISO 8601 with offset, e.g. 2027-01-21T13:30:00+01:00 */
+          start: z.iso.datetime({ offset: true }),
+          end: z.iso.datetime({ offset: true }),
+          venue: text,
+          city: text,
+          address: text.optional(),
+          postalCode: text.optional(),
+          taken: z.number().int().min(0),
+          status: z.enum(['ouverte', 'complete', 'annulee']),
+          /** Stripe payment links; empty until they exist. */
+          soloHref: z.string().default(''),
+          duoHref: z.string().default(''),
+        }),
+      ),
+    }),
+    prices: z.object({
+      items: z.array(
+        z.object({
+          label: text,
+          amount: text,
+          suffix: text,
+          detail: text,
+          highlight: z.boolean().optional(),
+          link: link.optional(),
+        }),
+      ),
+      conditions: z.array(text),
+    }),
+    intra: z.object({
+      title: text,
+      text: text,
+      price: text,
+      priceSuffix: text,
+      note: text,
+      form: z.object({
+        /** Form endpoint (n8n webhook); empty = form shown but not active yet. */
+        action: z.string(),
+        company: text,
+        companyPlaceholder: text,
+        name: text,
+        phone: text,
+        email: text,
+        people: text,
+        dates: text,
+        datesPlaceholder: text,
+        message: text,
+        optional: text,
+        submit: text,
+        privacy: text,
+        pending: text,
+        pendingLink: link,
+      }),
+    }),
+    trainer: z.object({ title: text, name: text, org: text, bio: text, more: link }),
+    faq: z.object({ title: text, items: z.array(z.object({ q: text, a: text })) }),
+    cta: z.object({ title: text, primary: link, secondary: link }),
+  }),
+});
+
 /** Legal notice pages (Markdown), one per locale: src/content/legal/fr.md, en.md */
 const legal = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/legal' }),
@@ -147,4 +285,4 @@ const legal = defineCollection({
   }),
 });
 
-export const collections = { site, legal };
+export const collections = { site, legal, formation };

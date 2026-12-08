@@ -21,7 +21,9 @@
       "Agilité à l'échelle",
       "Roadmap produit",
       "Indicateurs DORA",
-      "Mentoring de Product Managers"
+      "Mentoring de Product Managers",
+      "Formation IA pour dirigeants de TPE",
+      "Formateur IA à Lille"
     ],
     "areaServed": [
       "Lille",
@@ -66,6 +68,10 @@
         "label": "LBN Consulting"
       },
       {
+        "id": "formation",
+        "label": "Formation"
+      },
+      {
         "id": "faq",
         "label": "FAQ"
       },
@@ -80,7 +86,7 @@
     }
   },
   "hero": {
-    "eyebrow": "Coach produit, coach agile & startupeur engagé · Lille",
+    "eyebrow": "Coach produit, coach agile, formateur IA & startupeur engagé · Lille",
     "name": "Djamel Labani",
     "role": "Coach Produit & Startupeur engagé",
     "hook": "J'interviens là où ça coince.",
@@ -250,6 +256,13 @@
     "intro": "Version condensée. Le détail, mission par mission, est sur LinkedIn.",
     "items": [
       {
+        "period": "Depuis déc. 2026",
+        "role": "Formateur IA",
+        "org": "LBN Consulting",
+        "detail": "« L'IA, les bases. Sans le jargon. » : une demi-journée pour aider les dirigeants de TPE à confier leurs tâches répétitives à un assistant IA.",
+        "current": true
+      },
+      {
         "period": "Depuis déc. 2025",
         "role": "Coach Produit",
         "org": "Boulanger",
@@ -310,7 +323,7 @@
         },
         {
           "title": "Formateur",
-          "detail": "VISIPLUS academy, product management et agilité."
+          "detail": "VISIPLUS academy (product management et agilité) et LBN Consulting (l'IA pour les dirigeants de TPE)."
         },
         {
           "title": "Nord Agile",
@@ -358,7 +371,7 @@
   },
   "lbn": {
     "title": "LBN Consulting",
-    "text": "Ma société de conseil, basée à Lille : la structure de mes missions freelance de coaching produit, de coaching agile et de product management.",
+    "text": "Ma société de conseil, basée à Lille : la structure de mes missions freelance de coaching produit, de coaching agile et de product management, et de mes formations.",
     "activities": [
       {
         "title": "Coaching agile et produit",
@@ -391,6 +404,47 @@
         "value": "2023"
       }
     ]
+  },
+  "training": {
+    "title": "Formation",
+    "intro": "Une demi-journée pour les dirigeants de TPE qui veulent savoir, concrètement, ce que l'IA peut faire pour leur entreprise.",
+    "name": "L'IA, les bases.",
+    "highlight": "Sans le jargon.",
+    "text": "Vous comprenez enfin ce que l'IA peut faire pour vous, et vous repartez avec votre premier assistant qui travaille à votre place : devis, relances de factures, mails du soir.",
+    "facts": [
+      {
+        "label": "Durée",
+        "value": "4 heures"
+      },
+      {
+        "label": "Horaire",
+        "value": "13h30 – 17h30"
+      },
+      {
+        "label": "Groupe",
+        "value": "5 personnes"
+      },
+      {
+        "label": "Lieu",
+        "value": "Métropole lilloise"
+      }
+    ],
+    "pointsTitle": "Ce que vous emportez",
+    "points": [
+      "Votre assistant, qui tourne dans votre propre outil.",
+      "10 prospects près de chez vous et 3 messages prêts à envoyer.",
+      "Un mois de questions par e-mail après la session."
+    ],
+    "prices": "190 € HT la place · 320 € HT le duo · 950 € HT dans vos locaux, jusqu'à 6 personnes",
+    "cta": {
+      "label": "Découvrir la formation",
+      "href": "/formation/"
+    },
+    "ctaPdf": {
+      "label": "La fiche en PDF",
+      "href": "/formation/fiche-formation-ia-dirigeants-tpe-lille.pdf",
+      "fileName": "Fiche-formation-IA-LBN-Consulting.pdf"
+    }
   },
   "contact": {
     "title": "Contact",
@@ -456,7 +510,7 @@
       },
       {
         "q": "Quels types de missions proposez-vous ?",
-        "a": "Des missions freelance de coaching produit et de coaching agile via LBN Consulting, l'accompagnement de transformations (OKR, Quarter Planning, synchronisation multi-équipes, delivery), le mentoring de Product Managers et de Product Owners, et des formations au product management et à l'agilité."
+        "a": "Des missions freelance de coaching produit et de coaching agile via LBN Consulting, l'accompagnement de transformations (OKR, Quarter Planning, synchronisation multi-équipes, delivery), le mentoring de Product Managers et de Product Owners, et des formations au product management, à l'agilité et à l'IA pour les dirigeants de TPE."
       },
       {
         "q": "Accompagnez-vous les startups comme les grands groupes ?",
