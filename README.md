@@ -49,6 +49,7 @@ Quelques repères :
 Tout le texte est dans [`src/content/formation/fr.json`](src/content/formation/fr.json), validé au build par le schéma `formation` de [`src/content.config.ts`](src/content.config.ts). Dans les textes, `**gras**` et `==surligné==` sont interprétés.
 
 - **Fiche PDF** : [`public/formation/fiche-formation-ia-dirigeants-tpe-lille.pdf`](public/formation/fiche-formation-ia-dirigeants-tpe-lille.pdf). Remplacez le fichier en gardant le même nom ; les boutons « Télécharger la fiche » (page Formation et accueil) pointent dessus.
+- **Support de la formation** : [`public/formation/support/`](public/formation/support/). Un PDF par version du support, daté (`formation-ia-les-bases-support-AAAA-MM-JJ.pdf`), servi sur `https://lbn-consulting.com/formation/support/…`. Il n'est lié depuis aucune page : le lien part aux participants dans le mail du lendemain (J+1). Avant d'ajouter un support, retirez les prénoms des participants.
 - **Sessions** : `sessions.list`. Vide, la page affiche « Les prochaines dates arrivent très bientôt ». Chaque session :
   ```json
   {
