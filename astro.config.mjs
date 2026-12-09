@@ -29,7 +29,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'fr', locales: { fr: 'fr-FR', en: 'en-GB' } },
-      filter: (page) => !page.includes('/og/') && !page.includes('/404'),
+      filter: (page) => !page.includes('/og/') && !page.includes('/404') && !page.includes('/demande-envoyee'),
       serialize(item) {
         item.lastmod = BUILD_DATE;
         return item;

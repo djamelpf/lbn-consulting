@@ -444,6 +444,7 @@ const sectionLabel = (n: number) => `§ ${pad(n)}`;
           method="post"
           action={f.intra.form.action || undefined}
         >
+          <input type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
           <label class="field sm:col-span-2">{f.intra.form.company}<input id="intra-company" name="entreprise" type="text" required placeholder={f.intra.form.companyPlaceholder} /></label>
           <label class="field">{f.intra.form.name}<input id="intra-name" name="nom" type="text" autocomplete="name" required /></label>
           <label class="field">{f.intra.form.phone}<input id="intra-phone" name="telephone" type="tel" autocomplete="tel" /></label>
