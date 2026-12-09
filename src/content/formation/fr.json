@@ -258,7 +258,7 @@
     "priceSuffix": "HT · forfait jusqu'à 6 personnes",
     "note": "Votre demande arrive directement chez Djamel, qui vous recontacte pour caler la date. Le paiement se fait ensuite en ligne, comme pour une session ouverte.",
     "form": {
-      "action": "",
+      "action": "https://n8n-production-b2bc.up.railway.app/webhook/lbn-demande-intra",
       "company": "Entreprise et métier",
       "companyPlaceholder": "Ex. Menuiserie Dubois, artisan menuisier",
       "name": "Votre nom",
@@ -275,6 +275,14 @@
       "pendingLink": {
         "label": "prendre rendez-vous",
         "href": "https://calendly.com/oursroux/echange-avec-djamel-labani"
+      },
+      "sent": {
+        "title": "Demande bien reçue, merci.",
+        "text": "Vous allez recevoir un e-mail de confirmation dans quelques minutes. Djamel vous rappelle sous 48 heures ouvrées pour caler la date et adapter les exemples à votre métier.",
+        "back": {
+          "label": "Retour à la formation",
+          "href": "/formation/"
+        }
       }
     }
   },

@@ -1,0 +1,29 @@
+---
+/**
+ * /formation/demande-envoyee/ — page de confirmation après une demande intra.
+ * Le formulaire de /formation/ envoie la demande au webhook n8n, qui redirige ici.
+ * Textes : intra.form.sent dans src/content/formation/fr.json.
+ */
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { resolveHref } from '../../lib/i18n';
+
+const siteEntry = await getEntry('site', 'fr');
+const entry = await getEntry('formation', 'fr');
+if (!siteEntry || !entry) throw new Error('Missing content for /formation/demande-envoyee/');
+const sent = entry.data.intra.form.sent;
+---
+
+<Base locale="fr" data={siteEntry.data} kind="formation" title={sent.title} description={sent.text} noindex>
+  <section class="grid-bg">
+    <div class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-36">
+      <p class="label"><span class="text-accent">§ Demande intra</span></p>
+      <h1 class="display mt-4 text-[clamp(2.5rem,8vw,5rem)]">{sent.title}</h1>
+      <p class="prose-site mt-6 text-lg text-muted">{sent.text}</p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href={resolveHref(sent.back.href)} class="btn btn-primary"><Icon name="arrow-left" />{sent.back.label}</a>
+      </div>
+    </div>
+  </section>
+</Base>

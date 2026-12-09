@@ -68,7 +68,7 @@ Tout le texte est dans [`src/content/formation/fr.json`](src/content/formation/f
   ```
   `status` vaut `ouverte`, `complete` ou `annulee` (une session annulée ou passée n'est pas affichée). Les 5 cases de places, l'état (« Encore 2 places », « Dernière place », « Complète ») et le balisage schema.org `EducationEvent` sont calculés à partir de `taken`. Le bouton duo se désactive automatiquement quand il reste une place. Un lien Stripe vide affiche le bouton grisé.
 - **Mise à jour des places** : le site reste statique. n8n écrit les sessions dans ce fichier (depuis Notion) puis relance la construction à chaque changement (session ouverte ou modifiée, paiement, session complète ou annulée). La page est à jour 1 à 2 minutes après chaque inscription ; c'est Stripe qui empêche de vendre une place en trop (liens désactivés à 5 inscrits).
-- **Formulaire de demande intra** : `intra.form.action` reçoit l'adresse du webhook n8n. Vide, le formulaire s'affiche mais le bouton reste grisé, avec un lien vers la prise de rendez-vous.
+- **Formulaire de demande intra** : `intra.form.action` reçoit l'adresse du webhook n8n (workflow « LBN Formation · Demande intra du site → Notion »). Le webhook crée la demande dans Notion puis renvoie le visiteur sur [`/formation/demande-envoyee/`](src/pages/formation/demande-envoyee.astro) (textes : `intra.form.sent`, page non indexée). Un champ caché `site_web` sert de piège à robots. Vide, le formulaire s'affiche mais le bouton reste grisé, avec un lien vers la prise de rendez-vous.
 - Le lien « Formation » du menu est l'entrée `formation` de `nav.items` ; la section d'accueil correspondante est `training` dans les JSON du site.
 
 ## Ajouter ou changer les photos

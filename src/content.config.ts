@@ -266,6 +266,7 @@ const formation = defineCollection({
         privacy: text,
         pending: text,
         pendingLink: link,
+        sent: z.object({ title: text, text: text, back: link }),
       }),
     }),
     trainer: z.object({ title: text, name: text, org: text, bio: text, more: link }),
