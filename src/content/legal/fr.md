@@ -33,6 +33,10 @@ Les contenus et visuels de ce site sont la propriété de LBN Consulting, sauf m
 
 ## Données personnelles et cookies
 
-Ce site ne collecte aucune donnée personnelle et ne dépose aucun cookie. Il n'utilise aucun outil d'analyse d'audience ; il n'y a donc pas de bandeau cookies.
+Ce site ne dépose aucun cookie ; il n'y a donc pas de bandeau cookies.
+
+Pour savoir quelles pages sont utiles, LBN Consulting mesure la fréquentation avec Umami, un outil installé sur son propre serveur, à Francfort (hébergeur : Render). Sont comptés les pages vues, le site d'où vous venez, le type d'appareil, la localisation approximative (pays, ville) et les clics sur les boutons, par exemple « Je réserve ». Votre adresse IP n'est pas conservée, vous n'êtes pas suivi d'un site à l'autre et ces statistiques ne sont ni vendues ni partagées. Ce que vous écrivez dans le formulaire n'y figure jamais.
+
+Les informations envoyées par le formulaire de demande de formation servent uniquement à vous répondre.
 
 Les liens vers LinkedIn et vers leberceaudelocation.com renvoient vers des sites tiers, qui appliquent leurs propres politiques de confidentialité.

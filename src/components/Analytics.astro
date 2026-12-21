@@ -4,8 +4,8 @@
  * website ID is configured in src/lib/site.ts.
  *
  * Events are declared with `data-umami-event` attributes on links
- * (CTA clicks, outbound links, language switch) and, for section views,
- * from src/scripts/site.ts.
+ * (CTA clicks, outbound links, language switch) and, for views and the
+ * intra form, from src/scripts/site.ts. List of events: README.
  */
 import { umamiDomains, umamiScriptUrl, umamiWebsiteId } from '../lib/site';
 ---
@@ -19,6 +19,7 @@ import { umamiDomains, umamiScriptUrl, umamiWebsiteId } from '../lib/site';
       data-website-id={umamiWebsiteId}
       data-domains={umamiDomains.join(',')}
       data-exclude-search="true"
+      data-exclude-hash="true"
     />
   )
 }
