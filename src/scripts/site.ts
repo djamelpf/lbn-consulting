@@ -229,7 +229,10 @@ function setupAnalytics(): void {
   if (!document.querySelector('script[data-website-id]')) return;
   if (!('IntersectionObserver' in window)) return;
 
-  // One "section-view" per section and per page view, when ≥ 50% of it is visible.
+  // Fires when an element crosses the middle of the screen: works for blocks taller than a phone.
+  const midScreen: IntersectionObserverInit = { rootMargin: '-50% 0px -50% 0px' };
+
+  // One "section-view" per section and per page view.
   const sections = document.querySelectorAll<HTMLElement>('main section[id]');
   const seen = new Set<string>();
   const io = new IntersectionObserver(
@@ -241,12 +244,29 @@ function setupAnalytics(): void {
         io.unobserve(e.target);
       }
     },
-    { threshold: 0.5 },
+    midScreen,
   );
   sections.forEach((s) => io.observe(s));
 
-  // Reaching the end of the page (contact section fully in view).
-  const last = sections[sections.length - 1];
+  // Blocks that matter for booking (e.g. the list of dates and prices), once per page view.
+  document.querySelectorAll<HTMLElement>('[data-track-view]').forEach((el) => {
+    const view = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      umami()?.track(el.dataset.trackView ?? '');
+      view.disconnect();
+    }, midScreen);
+    view.observe(el);
+  });
+
+  // Forms: "<name>-start" on the first field filled in, "<name>-submit" on sending. Never the values.
+  document.querySelectorAll<HTMLFormElement>('form[data-track-form]').forEach((form) => {
+    const name = form.dataset.trackForm ?? '';
+    form.addEventListener('input', () => umami()?.track(`${name}-start`), { once: true });
+    form.addEventListener('submit', () => umami()?.track(`${name}-submit`));
+  });
+
+  // Reaching the end of the page (footer in view).
+  const last = document.querySelector<HTMLElement>('body > footer');
   if (last) {
     const end = new IntersectionObserver(
       (entries) => {
@@ -255,7 +275,7 @@ function setupAnalytics(): void {
           end.disconnect();
         }
       },
-      { threshold: 0.9 },
+      { threshold: 0.5 },
     );
     end.observe(last);
   }

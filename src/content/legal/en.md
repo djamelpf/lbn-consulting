@@ -33,6 +33,10 @@ Unless stated otherwise, all content and visuals on this site are the property o
 
 ## Personal data and cookies
 
-This site collects no personal data and sets no cookies. It uses no analytics tool, so there is no cookie banner.
+This site sets no cookies, so there is no cookie banner.
+
+To learn which pages are useful, LBN Consulting measures traffic with Umami, a tool installed on its own server in Frankfurt (hosting provider: Render). It counts page views, the site you came from, device type, approximate location (country, city) and clicks on buttons. Your IP address is not stored, you are not tracked across sites, and these statistics are neither sold nor shared. What you type in the form is never included.
+
+Information sent through the training request form is used only to reply to you.
 
 Links to LinkedIn and to leberceaudelocation.com lead to third-party sites, which apply their own privacy policies.

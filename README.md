@@ -133,7 +133,7 @@ SITE_URL=https://www.lbn-consulting.com BASE_PATH=/ npm run dev
 - Clair / sombre selon la préférence système (`prefers-color-scheme`), sans bouton.
 - `prefers-reduced-motion` : toutes les animations sont désactivées, l'état final s'affiche directement.
 - SEO : balises meta, Open Graph et Twitter Card, `hreflang` FR/EN/x-default, `sitemap-index.xml`, `robots.txt`, données structurées schema.org `Person` + `Organization`.
-- Pas de cookie, pas d'analytics, aucun script tiers.
+- Pas de cookie ; mesure d'audience Umami auto-hébergée, aucun autre script externe.
 
 ## Arborescence
 
@@ -150,9 +150,25 @@ src/
 └── styles/global.css   # tokens de design, Tailwind, animations
 ```
 
-## Mesure d'audience (désactivée)
+## Mesure d'audience (Umami)
 
-Le site n'embarque aucun outil d'analyse. Un branchement Umami (sans cookie) est prêt mais **désactivé** : `umamiWebsiteId` est vide dans [`src/lib/site.ts`](src/lib/site.ts), donc aucun script n'est chargé. Les attributs `data-umami-event` présents sur les liens (clics LinkedIn par emplacement, lien vers le Berceau, changement de langue, navigation) sont inertes tant qu'aucun identifiant n'est renseigné. Si vous l'activez un jour, mettez à jour la section « Données personnelles et cookies » des mentions légales et le texte `footer.madeWith`.
+Le site est mesuré, sans cookie, par l'Umami auto-hébergé sur Render (service `lbdl-umami`, partagé avec Le Berceau de Location). Tableau de bord : <https://stats.lbn-consulting.com>. L'identifiant du site et l'adresse du script sont dans [`src/lib/site.ts`](src/lib/site.ts) ; un `umamiWebsiteId` vide désactive tout. Seuls les domaines de `umamiDomains` sont comptés (jamais `localhost`).
+
+Événements de réservation, du plus tiède au plus chaud :
+
+| Événement | Quand | Détails |
+|---|---|---|
+| `formation-click` | clic vers la page Formation depuis l'accueil | `location` |
+| `formation-pdf` | téléchargement de la fiche | `location` |
+| `formation-dates-click` | clic sur « Voir les prochaines dates » | `location` |
+| `formation-dates-view` | la liste des dates et tarifs passe au milieu de l'écran | |
+| `formation-book` | clic sur un bouton de réservation, départ vers Stripe | `offer` (solo, duo), `session`, `location` |
+| `formation-intra-start` | premier champ rempli du formulaire intra | |
+| `formation-intra-submit` | envoi du formulaire intra (jamais son contenu) | |
+
+Une demande intra arrivée jusqu'au bout se lit aussi dans les vues de `/formation/demande-envoyee/`. Le paiement lui-même se passe chez Stripe et n'est pas mesuré ici.
+
+Pour un clic, ajoutez `data-umami-event="nom"` (et `data-umami-event-xxx` pour un détail) ; pour l'affichage d'un bloc, `data-track-view="nom"` ; pour un formulaire, `data-track-form="nom"`. Si vous changez ce qui est mesuré, mettez à jour la section « Données personnelles et cookies » des mentions légales.
 
 ## Référencement (SEO)
 

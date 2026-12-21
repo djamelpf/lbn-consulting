@@ -3,15 +3,14 @@
  */
 
 /**
- * Umami Cloud website ID (Settings → Websites → Edit → "Website ID").
- * Empty on purpose: analytics are disabled and no script is injected.
- * If you enable it one day, update the "Données personnelles et cookies"
- * section of src/content/legal/*.md and the footer `madeWith` wording.
+ * Umami website ID (stats.lbn-consulting.com → Websites → LBN Consulting → Settings).
+ * Set to '' to disable analytics: no script is injected. In that case, also update the
+ * "Données personnelles et cookies" section of src/content/legal/*.md.
  */
-export const umamiWebsiteId = '';
+export const umamiWebsiteId = 'ad65015c-dcfe-4d7d-8507-9d7d495a9e24';
 
-/** Umami Cloud script URL (EU region). */
-export const umamiScriptUrl = 'https://cloud.umami.is/script.js';
+/** Script of the self-hosted Umami (Render, Frankfurt). */
+export const umamiScriptUrl = 'https://stats.lbn-consulting.com/script.js';
 
 /**
  * Hostnames where tracking is allowed. Anything else (localhost, previews)
